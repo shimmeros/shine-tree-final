@@ -1,0 +1,17 @@
+body {
+  background-color: #0f0f0f;
+  color: #aaffcc;
+  font-family: 'Courier New', monospace;
+  padding: 2em;
+}
+
+h1 {
+  color: #88ff88;
+  text-shadow: 0 0 5px #44ff44;
+}
+
+a {
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 1px dashed #88ff88;
+}

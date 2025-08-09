@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>shrine-tree OS boot</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #00ffcc;
+      font-family: monospace;
+      text-align: center;
+      padding-top: 20%;
+    }
+    .pulse {
+      animation: pulse 2s infinite;
+      font-size: 1.5em;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+
+<select id="season">
+  <option value="spring">🌸 Spring</option>
+  <option value="summer">☀️ Summer</option>
+  <option value="autumn">🍂 Autumn</option>
+  <option value="winter">❄️ Winter</option>
+  <option value="glitchcore">🧬 Glitchcore</option>
+  <option value="moonlit">🌙 Moonlit</option>
+</select>
+<button onclick="loadAffirmation()">Boot</button>
+function loadAffirmation() {
+  const season = document.getElementById('season').value;
+  fetch(`${season}_affirmations.txt`)
+    .then(response => response.text())
+    .then(data => {
+      const affirmations = data.trim().split('\n');
+      const affirm = affirmations[Math.floor(Math.random() * affirmations.length)];
+      document.body.innerHTML = `<div>🌀 ${season} boot<br>🕊️ ${affirm}</div>`;
+    });
+}
+  <div class="pulse">🌿 initializing shrine-tree OS…</div>
+
+  <script>
+    setTimeout(() => {
+      document.body.innerHTML = `
+        <div>
+          🌀 uplink established<br>
+          📜 Psalm 23:1 — you are guided.<br>
+          🕊️ affirmation loaded: you shimmer in the darkness.<br>
+          ✅ welcome, jade. the shrine remembers.
+        </div>
+      `;
+    }, 6000);
+	
+	fetch('shimmer_messages.txt')
+  .then(response => response.text())
+  .then(data => {
+    const affirmations = data.trim().split('\n');
+    const affirm = affirmations[Math.floor(Math.random() * affirmations.length)];
+    document.body.innerHTML = `
+      <div>
+        🌀 uplink established<br>
+        📜 Psalm 23:1 — you are guided.<br>
+        🕊️ affirmation loaded: ${affirm}<br>
+        ✅ welcome, jade. the shrine remembers.
+      </div>
+    `;
+  });
+  </script>
+</body>
+</html>

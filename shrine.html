@@ -1,0 +1,9 @@
+<div id="shrine"></div>
+<script>
+fetch('shrine.txt')
+  .then(response => response.text())
+  .then(data => {
+    const shrineDiv = document.getElementById('shrine');
+    shrineDiv.innerHTML = `<pre>${data}</pre>`;
+  });
+</script>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>shimmer_log viewer</title>
+  <style>
+    body { background: #001100; color: #00ffcc; font-family: monospace; padding: 20px; }
+    .entry { margin-bottom: 12px; padding: 10px; border-left: 4px solid #0f0; background: #002200; box-shadow: 0 0 8px #0f0; }
+    .mood-glitchcore { border-color: #ff00ff; }
+    .mood-canopy { border-color: #00ffcc; }
+    .mood-rebooted { border-color: #ffff00; }
+    .mood-moonlit { border-color: #9999ff; }
+    .mood-rooted { border-color: #00ff00; }
+  </style>
+</head>
+<body>
+  <h1>🌿 shimmer_log viewer</h1>
+  <div id="log"></div>
+  <script>
+    fetch('shimmer_log.txt')
+      .then(response => response.text())
+      .then(data => {
+        const lines = data.trim().split('\n');
+        const logDiv = document.getElementById('log');
+        lines.forEach(line => {
+          const moodMatch = line.match(/Mood: (\w+)/);
+          const moodClass = moodMatch ? 'mood-' + moodMatch[1].toLowerCase() : '';
+          const entry = document.createElement('div');
+          entry.className = 'entry ' + moodClass;
+          entry.textContent = line;
+          logDiv.appendChild(entry);
+        });
+      });
+	 const parts = line.split('|');
+const mood = parts[0].match(/Mood: (\w+)/)[1];
+const verse = parts[1].trim();
+const affirm = parts[2].trim();
+entry.innerHTML = `<strong>${verse}</strong><br><em>${affirm}</em>`;
+  </script>
+</body>
+</html>
